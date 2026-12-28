@@ -4,15 +4,15 @@ A full-featured QR Code Generator web app. Users sign in via Internet Identity t
 
 Key Features
 
-*QR code generation with dot/background color and logo customization
-*Reusable style presets
-*Downloadable composite image (QR + URL text)
-*Saved QR library with live search and batch ZIP download
-*Shareable tracking links with click count analytics
-*0.5 ICP one-time analytics paywall (admin bypasses)
-*Admin ticker messages with HTML support rotating every 10 seconds
-*Email signup with drip sequence (Welcome, Update 1/10d, Update 2/30d, Update 3/40d)
-*Admin broadcast emails to all subscribers
-*Admin area: user stats, subscriber management, payment reporting, drip template editor
-*Dark mode toggle persisted across sessions
-*SEO with static landing section, robots.txt, and sitemap.xml
+	*QR code generation with dot/background color and logo customization
+	*Reusable style presets
+	*Downloadable composite image (QR + URL text)
+	*Saved QR library with live search and batch ZIP download
+	*Shareable tracking links with click count analytics
+	*0.5 ICP one-time analytics paywall (admin bypasses)
+	*Admin ticker messages with HTML support rotating every 10 seconds
+	*Email signup with drip sequence (Welcome, Update 1/10d, Update 2/30d, Update 3/40d)
+	*Admin broadcast emails to all subscribers
+	*Admin area: user stats, subscriber management, payment reporting, drip template editor
+	*Dark mode toggle persisted across sessions
+	*SEO with static landing section, robots.txt, and sitemap.xml

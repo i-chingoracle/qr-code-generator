@@ -1,0 +1,164 @@
+// Version: 1.0.0
+type Data__628993992<T> = {var count : Nat__1040412405; elements : [var ?T]};
+type Data__80296667<K, V> =
+  {var count : Nat__1040412405; kvs : [var ?(K, V)]};
+type DripEmailLog__890594583 =
+  {
+    sentAt : Timestamp__170271093;
+    subscriberEmail : Text;
+    templateId : Nat;
+    versionSent : Nat
+  };
+type DripEmailLog__893661031 = DripEmailLog__890594583;
+type DripTemplate__230583457 =
+  {
+    delayMinutes : Nat;
+    htmlBody : Text;
+    id : Nat;
+    name : Text;
+    subject : Text;
+    updatedAt : Timestamp__170271093;
+    version : Nat
+  };
+type DripTemplate__524284981 = DripTemplate__230583457;
+type EmailSignup__330343950 = EmailSignup__879806709;
+type EmailSignup__879806709 =
+  {email : Text; firstName : Text; signedUpAt : Timestamp__170271093};
+type Internal__1007892817<T> =
+  {children : [var ?Node__918630472<T>]; data : Data__628993992<T>};
+type Internal__41346355<K, V> =
+  {children : [var ?Node__1000929467<K, V>]; data : Data__80296667<K, V>};
+type Leaf__693487502<T> = {data : Data__628993992<T>};
+type Leaf__712614010<K, V> = {data : Data__80296667<K, V>};
+type List__529703492<T> =
+  {
+    var blockIndex : Nat__1040412405;
+    var blocks : [var [var ?T]];
+    var elementIndex : Nat__1040412405
+  };
+type List__560604548<T> = List__529703492<T>;
+type Map__222667396<K, V> = Map__912772452<K, V>;
+type Map__709709801<K, V> =
+  {var root : Node__1000929467<K, V>; var size : Nat__1040412405};
+type Map__912772452<K, V> = Map__709709801<K, V>;
+type Nat__1040412405 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__1000929467<K, V> =
+  {#internal : Internal__41346355<K, V>; #leaf : Leaf__712614010<K, V>};
+type Node__918630472<T> =
+  {#internal : Internal__1007892817<T>; #leaf : Leaf__693487502<T>};
+type PaymentRecord__260499935 =
+  {
+    amountE8s : Nat;
+    timestamp : Timestamp__532962028;
+    userId : UserId__141337401
+  };
+type QrEntry__484134990 =
+  {
+    compositeImage : ?Text;
+    generatedAt : Timestamp__144199673;
+    id : Text;
+    notes : Text;
+    shareId : Text;
+    url : Text;
+    userId : UserId__914439993
+  };
+type QrEntry__590917628 = QrEntry__484134990;
+type Set__1052415927<T> = Set__310360741<T>;
+type Set__310360741<T> =
+  {var root : Node__918630472<T>; var size : Nat__1040412405};
+type StylePreset__166307083 = StylePreset__429194202;
+type StylePreset__429194202 =
+  {
+    bgColor : Text;
+    dotColor : Text;
+    id : Text;
+    logoData : ?Text;
+    name : Text;
+    userId : UserId__914439993
+  };
+type TickerMessage__41009935 = {id : Text; message : Text};
+type TickerMessage__743961219 = TickerMessage__41009935;
+type Timestamp__144199673 = Timestamp__301639476;
+type Timestamp__170271093 = Timestamp__301639476;
+type Timestamp__301639476 = Int;
+type Timestamp__532962028 = Timestamp__301639476;
+type TopicRecord__855172700 =
+  {var name : Text; subscribers : Set__1052415927<Text>};
+type UserId__141337401 = UserId__158757552;
+type UserId__158757552 = Principal;
+type UserId__914439993 = UserId__158757552;
+actor {
+  stable var adminPrincipal : ?Principal;
+  stable analyticsAccess :
+    {var root : Node__918630472<Principal>; var size : Nat__1040412405};
+  stable analyticsPayments :
+    {
+      var blockIndex : Nat__1040412405;
+      var blocks : [var [var ?PaymentRecord__260499935]];
+      var elementIndex : Nat__1040412405
+    };
+  stable clickCounts :
+    {var root : Node__1000929467<Text, Nat>; var size : Nat__1040412405};
+  stable cronErrorLog :
+    {
+      var blockIndex : Nat__1040412405;
+      var blocks : [var [var ?Text]];
+      var elementIndex : Nat__1040412405
+    };
+  stable dripEmailLog :
+    {
+      var blockIndex : Nat__1040412405;
+      var blocks : [var [var ?DripEmailLog__893661031]];
+      var elementIndex : Nat__1040412405
+    };
+  stable dripTemplates :
+    {
+      var blockIndex : Nat__1040412405;
+      var blocks : [var [var ?DripTemplate__524284981]];
+      var elementIndex : Nat__1040412405
+    };
+  stable emailSignups :
+    {
+      var blockIndex : Nat__1040412405;
+      var blocks : [var [var ?EmailSignup__330343950]];
+      var elementIndex : Nat__1040412405
+    };
+  stable var nextEntryId : Nat;
+  stable var nextPresetId : Nat;
+  stable var nextTickerId : Nat;
+  stable qrEntries :
+    {
+      var root :
+        Node__1000929467<UserId__914439993,
+                          List__560604548<QrEntry__590917628>>;
+      var size : Nat__1040412405
+    };
+  stable shareIdMap :
+    {
+      var root : Node__1000929467<Text, QrEntry__590917628>;
+      var size : Nat__1040412405
+    };
+  stable stylePresets :
+    {
+      var root :
+        Node__1000929467<UserId__914439993,
+                          List__560604548<StylePreset__166307083>>;
+      var size : Nat__1040412405
+    };
+  stable subscribers :
+    {
+      var idGen : Nat;
+      topics : Map__222667396<Nat, TopicRecord__855172700>;
+      topicsByName : Map__222667396<Text, Nat>
+    };
+  stable tickerMessages :
+    {
+      var blockIndex : Nat__1040412405;
+      var blocks : [var [var ?TickerMessage__743961219]];
+      var elementIndex : Nat__1040412405
+    };
+  stable welcomeSentSet :
+    {var root : Node__918630472<Text>; var size : Nat__1040412405};
+  stable welcomeTopicId : Nat
+};

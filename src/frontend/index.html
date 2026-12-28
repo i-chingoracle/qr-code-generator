@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Primary Meta Tags -->
+    <title>QR Code Generator</title>
+    <meta name="description" content="Generate, customize, and track QR codes from any URL. Save reusable style presets, share trackable links, and analyze click performance." />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="QR Code Generator" />
+    <meta property="og:description" content="Generate, customize, and track QR codes from any URL. Save reusable style presets, share trackable links, and analyze click performance." />
+    <meta property="og:url" content="https://qr-gen.space/" />
+    <meta property="og:image" content="https://qr-gen.space/og-image.png" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free QR Code Generator – Custom Logos, Colors & Presets" />
+    <meta name="twitter:description" content="Create, customize, and store QR codes for free. Add logos, modify colors, save settings, and download all your codes easily." />
+    <meta name="twitter:image" content="https://qr-gen.space/preview-image.png" />
+
+    <!-- Keywords -->
+    <meta name="keywords" content="free QR code generator, QR code with logo, customizable QR codes, save QR codes, QR code presets, download QR codes, online QR code maker" />
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://qr-gen.space/" />
+
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&amp;display=swap" />
+</head>
+  <body>
+        <!-- Static landing section — rendered before JS hydration for SEO -->
+    <div id="static-landing" style="font-family: 'DM Sans', system-ui, sans-serif; background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%); color: #f8fafc; padding: 4rem 2rem; text-align: center; min-height: 40vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem;">
+      <h1 style="font-family: 'Space Grotesk', system-ui, sans-serif; font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 700; margin: 0; letter-spacing: -0.02em; color: #f0fdf4;">QR Code Generator</h1>
+      <p style="font-size: clamp(1rem, 2.5vw, 1.25rem); color: #94a3b8; margin: 0; max-width: 560px;">Generate QR codes from any URL and save personalized presets</p>
+      <p style="font-size: 0.95rem; color: #64748b; margin: 0; max-width: 640px; line-height: 1.6;">QR Gen is a powerful QR code generator that lets you create, customize, and save QR codes from user-inputted URLs. Built for users who want to generate QR codes and store reusable style presets — including custom colors and logos — associated with their QR codes.</p>
+    </div>
+<div id="root"></div>
+        <script>document.querySelector('#root') && new MutationObserver(function(m,o){if(document.querySelector('#root > *')){var s=document.getElementById('static-landing');if(s)s.style.display='none';o.disconnect();}}).observe(document.getElementById('root'),{childList:true});</script>
+<script type="module" src="./src/main.tsx"></script>
+  </body>
+</html>
